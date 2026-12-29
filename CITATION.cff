@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Critical visibility for multipartite Bell nonlocality with one sharp and one noisy Pauli measurement"
+type: software
+version: "1.0"
+license: Apache-2.0
+authors:
+  - given-names: Scott
+    family-names: Kesselman

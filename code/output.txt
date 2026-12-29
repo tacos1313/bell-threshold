@@ -1,0 +1,96 @@
+$ python enumerate_a.py
+28 points, rays 28 largest entry 1 time 0 s
+29 points, rays 29 largest entry 1 time 0 s
+30 points, rays 30 largest entry 1 time 0 s
+31 points, rays 31 largest entry 1 time 0 s
+32 points, rays 32 largest entry 1 time 0 s
+33 points, rays 33 largest entry 1 time 0 s
+34 points, rays 34 largest entry 1 time 0 s
+35 points, rays 35 largest entry 1 time 0 s
+36 points, rays 36 largest entry 1 time 0 s
+37 points, rays 42 largest entry 1 time 0 s
+38 points, rays 48 largest entry 1 time 0 s
+39 points, rays 54 largest entry 1 time 0 s
+40 points, rays 60 largest entry 1 time 0 s
+41 points, rays 66 largest entry 1 time 0 s
+42 points, rays 72 largest entry 1 time 0 s
+43 points, rays 72 largest entry 2 time 0 s
+44 points, rays 72 largest entry 2 time 0 s
+45 points, rays 72 largest entry 2 time 0 s
+46 points, rays 72 largest entry 2 time 0 s
+47 points, rays 72 largest entry 2 time 0 s
+48 points, rays 72 largest entry 2 time 0 s
+49 points, rays 192 largest entry 2 time 0 s
+50 points, rays 312 largest entry 2 time 0 s
+51 points, rays 724 largest entry 3 time 0 s
+52 points, rays 1136 largest entry 3 time 0 s
+53 points, rays 2816 largest entry 4 time 1 s
+54 points, rays 4128 largest entry 4 time 2 s
+55 points, rays 6608 largest entry 5 time 3 s
+56 points, rays 8176 largest entry 5 time 5 s
+57 points, rays 13676 largest entry 8 time 8 s
+58 points, rays 18272 largest entry 8 time 12 s
+59 points, rays 28428 largest entry 9 time 25 s
+60 points, rays 36384 largest entry 9 time 44 s
+61 points, rays 43000 largest entry 10 time 92 s
+62 points, rays 48544 largest entry 10 time 135 s
+63 points, rays 51576 largest entry 10 time 220 s
+64 points, rays 53856 largest entry 10 time 281 s
+facets: 53856
+$ python test_a.py
+facets 53856  classes 205
+classes with exchange of Z and X: 46
+classes not positive semidefinite at 0.5017: 1  sizes [16]
+that class is the one of the paper: True
+$ python enumerate_b.py
+28 points, rays 28 time 2 s
+29 points, rays 29 time 2 s
+30 points, rays 30 time 2 s
+31 points, rays 31 time 2 s
+32 points, rays 32 time 2 s
+33 points, rays 33 time 2 s
+34 points, rays 34 time 2 s
+35 points, rays 35 time 2 s
+36 points, rays 36 time 2 s
+37 points, rays 42 time 2 s
+38 points, rays 48 time 2 s
+39 points, rays 54 time 2 s
+40 points, rays 60 time 2 s
+41 points, rays 66 time 2 s
+42 points, rays 72 time 2 s
+43 points, rays 72 time 2 s
+44 points, rays 72 time 2 s
+45 points, rays 72 time 2 s
+46 points, rays 72 time 2 s
+47 points, rays 72 time 2 s
+48 points, rays 72 time 2 s
+49 points, rays 192 time 2 s
+50 points, rays 312 time 2 s
+51 points, rays 724 time 2 s
+52 points, rays 1136 time 2 s
+53 points, rays 2816 time 2 s
+54 points, rays 4128 time 2 s
+55 points, rays 6608 time 2 s
+56 points, rays 8176 time 3 s
+57 points, rays 13676 time 3 s
+58 points, rays 18272 time 3 s
+59 points, rays 28428 time 3 s
+60 points, rays 36384 time 4 s
+61 points, rays 43000 time 5 s
+62 points, rays 48544 time 6 s
+63 points, rays 51576 time 8 s
+64 points, rays 53856 time 10 s
+facets: 53856
+symmetries 3072  classes 46
+symmetries 384  classes 205
+$ python thresholds_b.py
+classes 205  facets covered 53856  never violated for v <= 1: 8
+three smallest thresholds:
+  class of size 16  v = 0.501630977828  root of v**6 + 3*v**4 + 27*v**2 - 7
+  class of size 64  v = 0.565175677670  root of v**10 + 7*v**8 + 6*v**6 - 254*v**4 + 409*v**2 - 105
+  class of size 8  v = 0.577350269190  root of 3*v**2 - 1
+$ python compare.py
+facets A 53856  facets B 53856  identical lists: True
+rank of the tight points, all classes: {26}
+published inequalities: orbits that meet 0  members 53856  identical with our list: True
+written: classes205.txt; first line of data belongs to published number 7

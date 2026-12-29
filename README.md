@@ -1,0 +1,39 @@
+# How many parties does a weak measurement need to show Bell nonlocality?
+
+Paper, programs and Lean proofs for **"Critical visibility for multipartite Bell nonlocality with one sharp and one noisy Pauli measurement"** by Scott Kesselman.
+
+**The claim.** Each of N parties measures either a sharp σz or a noisy σx with visibility v. Let v\*(N) be the largest v at which every N-qubit state still has a local hidden variable model. Then N·v\*(N) → π/2. So for small v, about π/(2v) parties are needed, and enough, for this pair of measurements to violate some Bell inequality.
+
+The paper is [`paper/bell-threshold.pdf`](paper/bell-threshold.pdf).
+
+## What has been checked, and what hasn't
+
+| Part | Status |
+|---|---|
+| Main theorem, N·v\*(N) → π/2 | Proved in Lean 4, by a somewhat different proof from the printed one |
+| Number of parties; other angles; explicit local model for (1+v)^N ≤ 2; violation above the stated bound; trees | Proved in Lean 4 |
+| Exact value for three parties, v\*(3) = 0.50163… | Computer-assisted, with two separately written programs. Not in Lean |
+| Exact value for two parties | Follows from earlier work by Hall and Cheng. Not in Lean |
+| That v\*(N) equals the upper bound for every N | Conjecture, open for N ≥ 4 |
+
+The section "Formal verification" in the paper gives the full list, including what is not formalised. Lean checks the proofs. It can't check that the definitions say what the field would expect, or that the result is new.
+
+**No human expert has checked this work yet.** If you know the area and see that something is wrong, already known, or oddly set up, please open an issue.
+
+## Use of AI
+
+The statements, proofs, programs, formal proofs and text were produced with AI systems (Claude, Anthropic; Codex, OpenAI) working under the author's direction.
+
+## Contents
+
+| Folder | Content |
+|---|---|
+| `paper/` | The paper, as PDF and LaTeX source |
+| `code/` | The three-party enumeration. Its `README.md` says how to run it |
+| `lean/` | The Lean 4 proofs. Its `README.md` says how to check them and which theorem is which |
+
+The paper calls the files in `code/` and `lean/` its ancillary files.
+
+## Licence
+
+Programs and Lean files: Apache License 2.0 (`LICENSE`). The paper in `paper/`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `code/sliwa46.txt` transcribes inequalities from C. Śliwa, arXiv:quant-ph/0305190.

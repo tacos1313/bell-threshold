@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\emergencystretch=1em
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\sx}{\sigma_x}
+\newcommand{\sy}{\sigma_y}
+\newcommand{\sz}{\sigma_z}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+
+\title{Critical visibility for multipartite Bell nonlocality\\ with one sharp and one noisy Pauli measurement}
+\author{Scott Kesselman}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Each of $N$ parties measures either a sharp $\sz$ or a noisy $\sx$ with visibility $v$, that is, with effects $\frac12(1\pm v\sx)$. Let $v_*(N)$ be the critical visibility: the largest $v$ at which the behaviour of every $N$-qubit state has a local hidden variable model. We prove that $N\,v_*(N)\to\pi/2$. Hence, for small $v$, about $\pi/(2v)$ parties are necessary and sufficient for this pair of measurements to violate some Bell inequality on some state. For a sharp $\sz$ and a noisy spin observable at a fixed angle $\varphi$ to it, the limit is $\pi/(2\sin\varphi)$. The proof is by contradiction and gives no explicit $N$ from which a given constant below $\pi/2$ is safe. For every $N$ we give an explicit local model when $(1+v)^N\le2$, and, for $N\ge2$, a violation by a GHZ state when $v>\tan\theta_N$, where $\theta_N\in(0,\pi/2N)$ solves $\cos N\theta=(2\cos\theta)^{-N}$. The second bound is exact for $N=2$, which follows from earlier work, and for $N=3$, where $v_*(3)=0.50163\ldots$ is an explicit algebraic number; the proof for $N=3$ is computer-assisted.
+\end{abstract}
+
+\section{Introduction}
+
+Bell nonlocality requires incompatible measurements. Conversely, Wolf, Perez-Garcia and Fernandez \cite{WPF} proved that every incompatible pair of two-outcome measurements allows a violation of a Bell inequality, if the measurements of the second party may be chosen freely. If all parties must use the \emph{same} given measurements, two parties are in general not enough. Pl\'avala, G\"uhne and Quintino \cite{PGQ} proved that for every finite incompatible set of qubit measurements there are a number $N$ of parties, all using that set, and an $N$-qubit state whose behaviour is Bell nonlocal. Their proof gives no bound on $N$, and they list finding one as an open question.
+
+We study this question for one family of pairs. Each party has one qubit and measures $\sz$ or a noisy version of $\sx$, with effects
+\begin{equation}\label{eq:effects}
+\tfrac12(1+z\,\sz),\qquad \tfrac12(1+x\,v\sx),\qquad z,x=\pm1,\quad 0\le v\le1 .
+\end{equation}
+The pair is incompatible for every $v>0$: in a joint measurement with a sharp $\sz$ marginal all effects are diagonal, so the other marginal cannot contain $\sx$. The \emph{critical visibility} $v_*(N)$ is the largest $v$ such that, for every state of $N$ qubits, the behaviour obtained when all parties use \eqref{eq:effects} has a local hidden variable (LHV) model. By \cite{PGQ}, $v_*(N)\to0$. Our main result is the rate.
+
+\begin{theorem}\label{thm:large}
+$N\,v_*(N)\to\pi/2$ as $N\to\infty$.
+\end{theorem}
+
+\begin{corollary}\label{cor:parties}
+For $0<v\le1$ let $N_{\mathrm c}(v)$ be the least number of parties for which the behaviour of some state, measured with \eqref{eq:effects}, is Bell nonlocal. Then $v\,N_{\mathrm c}(v)\to\pi/2$ as $v\to0$. For every $N\ge N_{\mathrm c}(v)$ some $N$-qubit state gives a nonlocal behaviour.
+\end{corollary}
+
+The upper bound in Theorem~\ref{thm:large} comes from a known Bell inequality of Werner and Wolf \cite{WW}, evaluated on a GHZ state. The new part is the lower bound, which provides LHV models for all states and hence controls all Bell inequalities at once. A simple rescaling extends the result to other angles.
+
+\begin{corollary}\label{cor:angle}
+Fix $\varphi\in(0,\pi)$ and let $v_*^{\varphi}(N)$ be the critical visibility when $v\sx$ in \eqref{eq:effects} is replaced by $v(\cos\varphi\,\sz+\sin\varphi\,\sx)$. Then $N\,v_*^{\varphi}(N)\to\pi/(2\sin\varphi)$.
+\end{corollary}
+
+For finite $N$ we prove the following.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $v_*(N)\ge2^{1/N}-1$, with an explicit LHV model (Theorem~\ref{thm:safe}).
+\item $v_*(N)\le t_N:=\tan\theta_N<\tan(\pi/2N)$ for $N\ge2$, where $\theta_N$ is the root of $\cos N\theta=(2\cos\theta)^{-N}$ in $(0,\pi/2N)$ (Theorem~\ref{thm:fail}).
+\item $v_*(2)=t_2=\sqrt{2\sqrt3-3}\approx0.6813$. This is not new; it follows from a formula of Hall and Cheng \cite{HC} (Proposition~\ref{prop:two}).
+\item $v_*(3)=t_3\approx0.5016$ (Theorem~\ref{thm:three}, computer-assisted).
+\end{itemize}
+We conjecture that $v_*(N)=t_N$ for all $N\ge2$. This is open for $N\ge4$. What is also missing is an explicit form of Theorem~\ref{thm:large}: for a given $N\ge4$ the only lower bound proved here is $2^{1/N}-1$. Table~\ref{tab} shows the gap. If only the behaviours of pairs joined by the edges of a tree are to be reproduced, a visibility independent of $N$ suffices (Proposition~\ref{prop:tree}).
+
+\begin{table}[t]
+\centering
+\begin{tabular}{r|ccc}
+$N$ & lower bound $2^{1/N}-1$ & upper bound $t_N$ & $\pi/(2N)$\\
+\hline
+$2$ & $0.4142$ & $0.6813$ (exact) & $0.7854$\\
+$3$ & $0.2599$ & $0.5016$ (exact) & $0.5236$\\
+$4$ & $0.1892$ & $0.3901$ & $0.3927$\\
+$5$ & $0.1487$ & $0.3162$ & $0.3142$\\
+$10$ & $0.0718$ & $0.1583$ & $0.1571$\\
+$100$ & $0.00696$ & $0.01571$ & $0.01571$
+\end{tabular}
+\caption{Proved bounds on $v_*(N)$, rounded, with $\pi/(2N)$ for comparison.}\label{tab}
+\end{table}
+
+\subsection*{Related work}
+
+\emph{Fixed measurements, free state.} For white noise of equal strength on all measurements, \cite{PGQ} defines the $k$-partite critical visibility, shows that it does not increase with $k$ and that it tends to the joint-measurability threshold, and finds $2^{-1/4}\approx0.8409$ for $k=2$ and about $0.7938$ for $k=3$ for the pair $\sz,\sx$. For equal noise the limit is $1/\sqrt2$, not $0$, so these numbers are not comparable with ours. Their method for $k=3$, which is to fix the noisy measurements and test all known tripartite inequalities, is the one we use for Theorem~\ref{thm:three}. An unreviewed preprint of Wang \cite{Wang} states that $N=O(r^{-\kappa}\log(1/r))$ parties, with $\kappa=\ln2/\ln(6/5)=3.8017\ldots$, suffice for any qubit measurements of generalized incompatibility robustness $r$. For the pair \eqref{eq:effects} we find $r=2+v-2\sqrt{1+v}\approx v^2/4$ (Remark~\ref{rem:rob}), so this bound is $O(v^{-2\kappa}\log(1/v))$ with $2\kappa=7.6035\ldots$ It holds for far more general measurements.
+
+\emph{Fixed state, optimised measurements.} Since $\sz$ commutes with dephasing in the $\sz$ basis and $\sx$ is damped by it, the behaviour of $\rho$ under \eqref{eq:effects} is that of sharp $\sz$ and $\sx$ on the locally dephased state $\Lambda_v^{\otimes N}(\rho)$, where $\Lambda_v$ multiplies the off-diagonal entries by $v$. Chaves et al.\ \cite{CCAA} studied GHZ states under local dephasing or depolarization with the Mermin inequality; for dephasing and odd $N$ they find a violation as long as $v^N2^{(N-1)/2}>1$. Chaves, Ac\'in, Aolita and Cavalcanti \cite{Deph} then showed that GHZ states dephased in the computational basis stay nonlocal for \emph{all} $N$ and all $v>0$. This does not contradict $v_*(N)\to0$ or our LHV models, because the measurements differ. In \cite{Deph}, $N-2$ parties measure $\sx$, one measures $\sz$ or $\sx$, and the last measures $\cos\theta\,\sz\pm\sin\theta\,\sx$ with $\tan\theta=v^N$; the CHSH value, conditioned on the outcomes of the first $N-2$ parties, is $2\sqrt{1+v^{2N}}>2$. The settings of the last party depend on $v$ and $N$. Here no party may use such tilted measurements: all are restricted to sharp $\sz$ and $\sx$ after the dephasing. Our LHV models hold for these two settings only, not for all measurements on the dephased state. The same effect is visible for $N=2$, where a maximally entangled pair with $v>0$ on both sides reaches the CHSH value $2\sqrt{1+v^4}$ with free settings, although the pair \eqref{eq:effects} gives no violation for $v\le\sqrt{2\sqrt3-3}$.
+
+\emph{Sequential sharing of nonlocality.} The pair \eqref{eq:effects} also appears where several observers measure the same particle in turn. Brown and Colbeck \cite{BC} show that arbitrarily many successive observers can each violate the CHSH inequality with one distant party; each of them measures a sharp $\sz$ or an unsharp $\gamma_k\sx$. Shen and Li \cite{SL} extend this to $N$ parties and the Mermin inequality, for GHZ states with one or two chains of successive observers; those in the last chain measure one sharp and one unsharp Pauli observable. We could not consult a related paper on unequal sharpness and several chains \cite{Sun}. In \cite{BC,SL} violations occur at arbitrarily small $\gamma_k$, because the remaining parties use other, chosen measurements. Here all $N$ parties are equally noisy and use the same pair, and the question is what this pair can do on the best state.
+
+\emph{Margenau--Hill distributions.} Patra and Pan \cite{PP} show that two unsharp two-outcome observables are jointly measurable if and only if their Margenau--Hill quasi-probability is nonnegative for every state. The $N$-party analogue for \eqref{eq:effects},
+\begin{equation}\label{eq:MH}
+q(z,x)=\re\bra z\rho\,\textstyle\prod_i\tfrac12(1+x_iv\sx^{(i)})\ket z
+=2^{-N}\sum_Sv^{|S|}x_S\re\bra z\rho\ket{z^S}
+\end{equation}
+(notation as in Section~\ref{sec:setting}), always has the right marginals, but for every $v>0$ it is negative for some states, already for $N=1$. Our explicit model \eqref{eq:model} uses the same matrix elements, but shares each of them between $z$ and $z^S$ in proportion to the probabilities of $z$ and $z^S$ instead of equally. It is therefore not linear in $\rho$ and does not define a joint measurement.
+
+\emph{Three parties.} The $53\,856$ facets of the three-party polytope were counted by Pitowsky and Svozil \cite{PS}, and \'Sliwa \cite{Sliwa} lists one inequality for each of its $46$ classes.
+
+We are not aware of an earlier determination of the rate in Theorem~\ref{thm:large} or of the value $v_*(3)$; our literature search was made with search engines and through the works cited here, and is not exhaustive.
+
+\section{Setting and monotonicity}\label{sec:setting}
+
+Let $\ket z$, $z\in\{\pm1\}^N$, be the product eigenbasis of the $\sz^{(i)}$, with $\sx\ket{z_i}=\ket{-z_i}$. For a set $S$ of parties let $z^S$ be $z$ with the signs in $S$ reversed, $x_S=\prod_{i\in S}x_i$ and $\sx^S=\prod_{i\in S}\sx^{(i)}$, so $\sx^S\ket z=\ket{z^S}$. If the parties in $T$ measure the noisy $\sx$ and the others $\sz$, the probability of the outcomes $x_i$ $(i\in T)$ and $z_i$ $(i\notin T)$ is
+\begin{equation}\label{eq:table}
+2^{-|T|}\sum_{S\subseteq T}v^{|S|}\,x_S\;\tr\Bigl[\rho\,\sx^S\prod_{i\notin T}\ket{z_i}\bra{z_i}\Bigr].
+\end{equation}
+These $2^N$ distributions form the \emph{behaviour} of $\rho$ at visibility $v$. It is local if and only if there is a probability distribution $P(z,x)$ on $\{\pm1\}^N\times\{\pm1\}^N$ whose marginals on $(x_i)_{i\in T},(z_i)_{i\notin T}$ are \eqref{eq:table} for every $T$, since local response functions are mixtures of deterministic ones. We call such a $P$ an \emph{LHV model} for $\rho$ at $v$.
+
+\begin{lemma}\label{lem:mono}
+\emph{(a)} If $\rho$ has an LHV model at $v$, it has one at every $v'\in[0,v]$. \emph{(b)} The largest $v\in[0,1]$ at which every $N$-qubit state has an LHV model exists. \emph{(c)} $v_*(N+1)\le v_*(N)$.
+\end{lemma}
+\begin{proof}
+(a) For $v>0$, draw $(z,x)$ from the model and reverse each $x_i$ independently with probability $\frac12(1-v'/v)$. Given any values $z_i$ $(i\notin T)$ of positive probability, this multiplies the conditional mean of $x_S$ by $(v'/v)^{|S|}$, which turns \eqref{eq:table} at $v$ into \eqref{eq:table} at $v'$.
+
+(b) At $v=0$ every state has a model. For fixed $\rho$, a limit point of models at $v_n\to v$ is a model at $v$, since the probability distributions on a finite set form a compact set and \eqref{eq:table} is continuous in $v$. With (a), the set of $v$ in question is a closed interval containing $0$.
+
+(c) (Also noted in \cite{PGQ}.) Suppose that every state of $N+1$ qubits has an LHV model at $v$, and let $\rho$ be a state of $N$ qubits. Take a model for $\rho\otimes\ket{z_{N+1}{=}1}\bra{z_{N+1}{=}1}$ and sum over $z_{N+1}$ and $x_{N+1}$. The result has the marginals \eqref{eq:table} of $\rho$ for every $T\subseteq\{1,\dots,N\}$, so it is an LHV model for $\rho$ at $v$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:parties} from Theorem~\ref{thm:large}]
+Some $N$-qubit state is nonlocal at $v$ if and only if $v>v_*(N)$. As $v_*(1)=1$ (take $P(z,x)=\bra z\rho\ket z\cdot\frac12(1+xv\tr\rho\sx)$) and $v_*(N)\to0$, for $0<v\le 1$ we have $v_*(N_{\mathrm c})<v\le v_*(N_{\mathrm c}-1)$ with $N_{\mathrm c}=N_{\mathrm c}(v)\ge2$. By Lemma~\ref{lem:mono}(c), $v>v_*(N)$ for all $N\ge N_{\mathrm c}$. By Theorem~\ref{thm:safe} below, $v_*(N)>0$ for each $N$, so $N_{\mathrm c}(v)\to\infty$ as $v\to0$. Hence $N_{\mathrm c}v_*(N_{\mathrm c})$ and $N_{\mathrm c}v_*(N_{\mathrm c}-1)$ both tend to $\pi/2$, and $vN_{\mathrm c}$ lies between them.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:angle} from Theorem~\ref{thm:large}]
+Write $c=\cos\varphi$, $s=\sin\varphi$. Conjugation by $\sx$ and relabelling of the $\sz$ outcomes replace $\varphi$ by $\pi-\varphi$, so we may take $c\ge0$. Lemma~\ref{lem:mono}(a),(b) hold for the tilted pair with the same proof. We show
+\begin{equation}\label{eq:angle}
+\frac{v_*(N)}{s+c\,v_*(N)}\le v_*^\varphi(N)\qquad\text{and}\qquad v_*^\varphi(N)\le\frac{v_*(N)}{s-c\,v_*(N)}\ \text{ if }c\,v_*(N)<s ,
+\end{equation}
+which with Theorem~\ref{thm:large} gives the claim.
+
+If a party replaces its second outcome by a random function of its two outcomes $(z_i,x_i)$ in an LHV model, the new model is again local. For the quantum behaviour, using the value $\epsilon z_i$ $(\epsilon=\pm1)$ with probability $q$ and $x_i$ otherwise turns the second observable $B$ into $q\epsilon\sz+(1-q)B$. First let $v=v_*/(s+cv_*)$ with $v_*=v_*(N)$; then $v\le1$, since $v_*(1-c)\le1-c\le s$. Take $B=v_*\sx$, $\epsilon=1$, $q=vc$. As $(1-vc)v_*=vs$, the result is $v(c\,\sz+s\,\sx)$, and every state has a model for it. Conversely, suppose every state has a model for the tilted pair at $v$. Take $B=v(c\,\sz+s\,\sx)$, $\epsilon=-1$, $q=vc/(1+vc)$. The result is $\frac{vs}{1+vc}\sx$. So $vs/(1+vc)\le v_*$, which is the second inequality.
+\end{proof}
+
+\section{An explicit model for \texorpdfstring{$(1+v)^N\le2$}{(1+v)N <= 2}}\label{sec:safe}
+
+\begin{theorem}\label{thm:safe}
+If $(1+v)^N\le2$, every state of $N$ qubits has an LHV model at $v$. Hence $v_*(N)\ge2^{1/N}-1\ge(\ln2)/N$.
+\end{theorem}
+
+Let $p(z)=\bra z\rho\ket z$, and for $S\ne\emptyset$ put
+\begin{equation}\label{eq:m}
+m_S(z)=v^{|S|}\,\frac{2\re\bra z\rho\ket{z^S}}{p(z)+p(z^S)}\qquad(\text{and }0\text{ if the denominator is }0).
+\end{equation}
+The model is
+\begin{equation}\label{eq:model}
+P(z,x)=p(z)\,2^{-N}\Bigl(1+\sum_{S\neq\emptyset}m_S(z)\,x_S\Bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:sum}
+Let $\emptyset\ne S\subseteq T$, and fix $z_i$ for $i\notin T$. Then
+$\displaystyle\sum_{z_i,\,i\in T}p(z)\,m_S(z)=v^{|S|}\,\tr\Bigl[\rho\,\sx^S\prod_{i\notin T}\ket{z_i}\bra{z_i}\Bigr]$.
+\end{lemma}
+\begin{proof}
+The map $z\mapsto z^S$ acts on the index set of the sum and splits it into pairs $\{z,z^S\}$, and $m_S(z)=m_S(z^S)$. So a pair contributes $(p(z)+p(z^S))\,m_S(z)=2v^{|S|}\re\bra z\rho\ket{z^S}$. This also holds when $p(z)+p(z^S)=0$, because
+\begin{equation}\label{eq:pos}
+|\bra z\rho\ket{z^S}|\le\sqrt{p(z)p(z^S)} .
+\end{equation}
+As $2\re\bra z\rho\ket{z^S}=\bra z\rho\,\sx^S\ket z+\bra{z^S}\rho\,\sx^S\ket{z^S}$, the sum over all pairs is $v^{|S|}\sum_{z_i,\,i\in T}\bra z\rho\,\sx^S\ket z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:safe}]
+By \eqref{eq:pos}, $2|\bra z\rho\ket{z^S}|\le p(z)+p(z^S)$, so $|m_S(z)|\le v^{|S|}$ and $\sum_{S\neq\emptyset}|m_S(z)|\le(1+v)^N-1\le1$. Hence $P\ge0$. Now fix $T$ and sum \eqref{eq:model} over $x_i$, $i\notin T$. Terms with $S\not\subseteq T$ cancel, and $2^{-|T|}p(z)\bigl(1+\sum_{\emptyset\ne S\subseteq T}m_S(z)x_S\bigr)$ is left. Summing over $z_i$, $i\in T$, gives \eqref{eq:table} by Lemma~\ref{lem:sum}. For $T=\emptyset$ this is $p(z)$, so $P$ has total $1$. Finally $2^{1/N}-1=e^{(\ln2)/N}-1\ge(\ln2)/N$.
+\end{proof}
+
+If party $i$ has visibility $v_i$, the same proof with $\prod_{i\in S}v_i$ in place of $v^{|S|}$ shows that $\prod_i(1+v_i)\le2$ suffices.
+
+\section{Violation by GHZ states, and two parties}\label{sec:fail}
+
+For $N\ge2$, $\cos N\theta$ decreases strictly from $1$ to $0$ on $[0,\pi/2N]$, while $(2\cos\theta)^{-N}$ increases strictly from $2^{-N}$. So there is exactly one $\theta_N\in(0,\pi/2N)$ with
+\begin{equation}\label{eq:line}
+\cos(N\theta_N)=(2\cos\theta_N)^{-N};\qquad\text{put}\quad t_N=\tan\theta_N .
+\end{equation}
+
+\begin{theorem}\label{thm:fail}
+Let $N\ge2$. For every $v$ with $t_N<v\le1$ there is a GHZ state (up to local unitaries) of $N$ qubits whose behaviour at $v$ is nonlocal. Hence $v_*(N)\le t_N<\tan(\pi/2N)$.
+\end{theorem}
+\begin{proof}
+\emph{Bell inequality.} For $z,x\in\{\pm1\}^N$ let
+\begin{equation}\label{eq:bell}
+g(z,x)=\prod_iz_i-2\prod_i\frac{z_i+x_i}2 .
+\end{equation}
+If $x_i\neq z_i$ for some $i$, then $g=\prod z_i$; if $x=z$, then $g=-\prod z_i$. So $g=\pm1$, and its mean in any LHV model lies in $[-1,1]$. Expanding the product, the mean is a combination of correlators $\langle x_T\prod_{i\notin T}z_i\rangle$, which are determined by the behaviour. So for a local behaviour $|\tr\rho M|\le1$, with the Bell operator
+\[
+M=\sz^{\otimes N}-2^{1-N}(\sz+v\sx)^{\otimes N}.
+\]
+
+\emph{State.} Write $v=\tan\theta$, $0<\theta\le\pi/4$. Let $\ket{\pm}=(\ket{z{=}1}\pm\ii\ket{z{=}{-1}})/\sqrt2$, the eigenvectors of $\sy$. Then $\sz\ket\pm=\ket\mp$ and $\sx\ket\pm=\pm\ii\ket\mp$, so
+\[
+(\sz+v\sx)\ket\pm=(1\pm\ii\tan\theta)\ket\mp=\frac{e^{\pm\ii\theta}}{\cos\theta}\,\ket\mp .
+\]
+Hence $M\ket{+}^{\otimes N}=w\,\ket{-}^{\otimes N}$ and $M\ket{-}^{\otimes N}=\bar w\,\ket{+}^{\otimes N}$ with
+\[
+w=1-b\,e^{\ii N\theta},\qquad b=\frac{2}{(2\cos\theta)^N}>0 .
+\]
+If $w\neq0$, put $u=w/|w|$ and $\ket\psi=(\ket{+}^{\otimes N}+u\ket{-}^{\otimes N})/\sqrt2$. Then $\bra\psi M\ket\psi=|w|$.
+
+\emph{Comparison.} As $|w|^2=1-2b\cos N\theta+b^2$, we have $|w|>1$ if and only if $\cos N\theta<b/2=(2\cos\theta)^{-N}$. This holds for $\theta_N<\theta\le\pi/2N$. For general $v>t_N$ choose $v'$ with $t_N<v'\le\min(v,\tan(\pi/2N))$. The state $\ket\psi$ built for $v'$ has no LHV model at $v'$, so by Lemma~\ref{lem:mono}(a) it has none at $v$.
+\end{proof}
+
+The functional \eqref{eq:bell} is one of the inequalities of Werner and Wolf \cite{WW}; for $N=3$ it is the negative of their (A2). They also give the method for computing the norm of $M$: multiply by $\sz^{\otimes N}$ and read off the eigenvalues. Here $\sz^{\otimes N}(\sz+v\sx)^{\otimes N}=(1+\ii v\sy)^{\otimes N}$ has the eigenvalues $(\cos\theta)^{-N}e^{\ii(N-2k)\theta}$, $0\le k\le N$, so $\|M\|=\max_k|1-b\,e^{\ii(N-2k)\theta}|$. For $N\theta\le\pi$ the maximum is at $k=0$. Hence
+\begin{equation}\label{eq:norm}
+\|M\|=|w|\quad(N\theta\le\pi),\qquad\text{and}\quad\|M\|\le1\quad\text{for }0\le v\le t_N .
+\end{equation}
+So for $N\theta\le\pi$ no state gives a larger value of this inequality than $\ket\psi$. (For larger $N\theta$ this can fail: at $N=8$, $v=1$ we have $|w|=\frac78$ but $\|M\|=\frac98$.) Other inequalities are not excluded by this argument.
+
+\paragraph{Predictability.} If the dephasing arises because an environment holds one of two pure states with overlap $v$, according to the $\sz$ eigenstate, then $\frac12(1+\sqrt{1-v^2})$ is the best probability of identifying two equally likely eigenstates from the environment. In terms of $\delta_*(N)=1-\sqrt{1-v_*(N)^2}=v_*(N)^2/\bigl(1+\sqrt{1-v_*(N)^2}\bigr)$, which increases with $v_*(N)$ and is at least $v_*(N)^2/2$, Theorems~\ref{thm:large}, \ref{thm:safe} and~\ref{thm:fail} give
+\[
+N^2\delta_*(N)\to\frac{\pi^2}8,\qquad N^2\delta_*(N)\ge\tfrac12(\ln2)^2\ \ (N\ge1),\qquad N^2\delta_*(N)<9\bigl(1-\sqrt{2/3}\bigr)<1.66\ \ (N\ge3).
+\]
+For the last bound insert $v_*(N)<b_N:=\tan(\pi/2N)$; both $b_N$ and $Nb_N$ decrease with $N$, so the resulting bound $(Nb_N)^2/(1+\sqrt{1-b_N^2})$ is largest at $N=3$, where $b_3^2=\frac13$.
+
+\begin{proposition}[Two parties; follows from \cite{HC}]\label{prop:two}
+$v_*(2)=t_2=\sqrt{2\sqrt3-3}\approx0.6813$.
+\end{proposition}
+\begin{proof}
+For $N=2$, \eqref{eq:line} reads $4C(2C-1)=1$ with $C=\cos^2\theta_2$. So $C=(1+\sqrt3)/4$ and $t_2^2=1/C-1=2\sqrt3-3$. Theorem~\ref{thm:fail} gives $v_*(2)\le t_2$. For the converse, a nonsignalling behaviour with two parties, two settings and two outcomes is local if and only if the CHSH inequalities hold \cite{Fine}, and quantum behaviours are nonsignalling. One CHSH operator is $B=\sz\otimes(\sz+v\sx)+v\sx\otimes(\sz-v\sx)$. With $\sx\sz=-\sz\sx$ and $\sy=-\ii\sz\sx$,
+\[
+B^2=(1+v^2)^2-4v^2\,\sz\sx\otimes\sz\sx=(1+v^2)^2+4v^2\,\sy\otimes\sy ,
+\]
+so $\|B\|=\sqrt{1+6v^2+v^4}$. The other CHSH operators arise from $\pm B$ by $\sx\to-\sx$ at one or both parties and have the same norm. It is at most $2$ exactly when $v^4+6v^2-3\le0$, that is, $v^2\le2\sqrt3-3$.
+\end{proof}
+
+Theorem~1 of \cite{HC} gives the largest CHSH value for observables of given sharpness and relative angle on a state with a given correlation matrix. Maximised over states it becomes $\sqrt{(1+v^2)^2+4v^2}$ for the pair \eqref{eq:effects}, in agreement with $\|B\|$.
+
+\section{Duality, and three parties}\label{sec:three}
+
+In this and the next section a \emph{Bell functional} is a real function
+\begin{equation}\label{eq:gen}
+f(z,x)=\sum_Sx_S\,f_S(z),\qquad\text{where }f_S(z)\text{ does not depend on the }z_i\text{ with }i\in S .
+\end{equation}
+These are the linear combinations of products in which each party contributes $1$, $z_i$ or $x_i$. The value of $f$ on the behaviour of $\rho$ is $\tr\rho M_f(v)$, where the Bell operator $M_f(v)$ is the real symmetric matrix with entries
+\begin{equation}\label{eq:Mf}
+\bra zM_f(v)\ket{z^S}=v^{|S|}f_S(z).
+\end{equation}
+
+\begin{lemma}\label{lem:dual}
+\emph{(a)} Every state has an LHV model at $v$ if and only if $M_f(v)\ge0$ for every Bell functional $f$ that is nonnegative at all $4^N$ points $(z,x)$. \emph{(b)} If $f$ is nonnegative at all points and $M_f(v)\ge0$, then $M_f(v')\ge0$ for $0\le v'\le v$.
+\end{lemma}
+\begin{proof}
+(a) The behaviour of a state is determined by the means of the $3^N$ products just described, and it is local exactly when the vector of these means lies in the convex hull of the $4^N$ vectors belonging to the points $(z,x)$. This hull is a polytope. A vector lies in it if and only if every affine function that is nonnegative at the $4^N$ points is nonnegative there. These affine functions are the nonnegative Bell functionals.
+
+(b) For $v>0$ choose signs $e_i$ independently with mean $v'/v$. The mean of $f(z,(e_ix_i)_i)$ over them is $\sum_S(v'/v)^{|S|}x_Sf_S(z)$, so $M_f(v')$ is the mean of the operators $UM_f(v)U$ with $U=\prod_{e_i=-1}\sz^{(i)}$, because $\sz\sx\sz=-\sx$.
+\end{proof}
+
+\begin{theorem}[Three parties; computer-assisted]\label{thm:three}
+$v_*(3)=t_3=0.501630977\ldots$. Here $t_3^2$ is the only real root of
+\begin{equation}\label{eq:cubic}
+y^3+3y^2+27y-7=0,\qquad\text{so}\quad t_3^2=2\Bigl(\sqrt[3]{2(\sqrt3+1)}-\sqrt[3]{2(\sqrt3-1)}\Bigr)-1 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{The root.} With $C=\cos^2\theta_3$, \eqref{eq:line} reads $8C^2(4C-3)=1$. Put $C=1/(1+y)$, $y=t_3^2$, and multiply by $(1+y)^3$: $32-24(1+y)=(1+y)^3$. This is \eqref{eq:cubic}. The left side of \eqref{eq:cubic} is increasing in $y$, so there is one real root, and Cardano's formula for $1+y$ gives the closed form.
+
+\emph{Reduction to a finite list.} By Theorem~\ref{thm:fail} and Lemma~\ref{lem:mono} we need LHV models at $v=t_3$ only. The nonnegative Bell functionals form a cone in $27$ dimensions, defined by the $64$ conditions $f(z,x)\ge0$. It contains no line, because the $64$ points span the space. So each element is a sum of extreme ones, which are the facets of the local polytope. As $M_f$ is linear in $f$, by Lemma~\ref{lem:dual} it is enough to test the facets.
+
+\emph{The list (by computer).} The double description method in exact integers gives $53\,856$ facets. Permuting the parties, and changing the sign of any $z_i$ or $x_i$, changes $M_f(v)$ only by a unitary conjugation. Under these $384$ symmetries there are $205$ classes.
+
+\emph{The test (by computer, in exact arithmetic).} For $204$ of the classes $M_f(v)\ge0$ at $v=0.5017>t_3$, hence also at $t_3$ by Lemma~\ref{lem:dual}(b).
+
+\emph{The last class} has $16$ members. It is the class of $1+g$ with $g$ as in \eqref{eq:bell}. Its operator is $1+M$, which is positive semidefinite for $v\le t_3$ by \eqref{eq:norm}.
+\end{proof}
+
+The programs and the list of $205$ classes are in the ancillary files. The enumeration was done twice, by programs written independently of each other in different coordinates, and the two lists of facets are identical. The second program also determines the critical visibility of every class, either as the endpoint $1$ or as a root of an integer polynomial, isolated and ordered by rational intervals in exact arithmetic; the smallest is $t_3$ and the next is $0.56517\ldots$. Both programs use the double description method, so this checks the implementation, not the method. As a further check, the number of facets is the published one \cite{PS}, and the orbits of \'Sliwa's $46$ inequalities \cite{Sliwa}, when $\sz$ and $\sx$ may also be exchanged at single parties, make up exactly our list. The functional $4(1+g)$ is, up to signs of outcomes, number~7 in his table. The upper bound $v_*(3)\le t_3$ needs no computer.
+
+\section{Proof of Theorem~\ref{thm:large}}\label{sec:large}
+
+\emph{Idea.} Suppose $M_f(v)$ has a negative direction at $v=\tau/N$. We write the negative expectation value as a sum over walks on the hypercube that flip one party's sign at a time. Whenever a walk visits a point where the weight of $f$ is small, it can be cut there, and $f\ge0$ makes the cut sum a positive functional on words. A contraction estimate for first returns to such points then forces the expectation value to be, in the limit, an average of $\re\exp(\tau e^{\ii\alpha})$, which is positive for $\tau<\pi/2$.
+
+\begin{proof}
+Theorem~\ref{thm:fail} gives $\limsup Nv_*(N)\le\lim N\tan(\pi/2N)=\pi/2$. For the other half fix $\tau$ with $0<\tau<\pi/2$. We show that every state has an LHV model at $v=\tau/N$ once $N$ is large enough. Suppose not. Then this fails for infinitely many $N$, and from now on $N$ runs through these.
+
+\medskip\noindent\emph{Set-up.} By Lemma~\ref{lem:dual} there are, for each such $N$, a nonnegative Bell functional $f$ and a real vector $\psi$ with $\langle\psi,M_f(v)\psi\rangle<0$. Let
+\[
+a(z)=2^{-N}\sum_xf(z,x)=f_\emptyset(z),\qquad\text{and note}\quad f_S(z)=2^{-N}\sum_xf(z,x)\,x_S .
+\]
+Hence $|f_S(z)|\le a(z)$. As $f_S(z)=f_S(z^S)$, also $|f_S(z)|\le a(z^S)$. We may add a small positive constant to $f$, so that $a>0$ everywhere. Put $\phi=\sqrt a\,\psi$ and scale $\psi$ so that $\|\phi\|=1$. Then $\langle\psi,M_f(v)\psi\rangle=\langle\phi,A\phi\rangle$, where
+\begin{equation}\label{eq:A}
+\bra zA\ket{z^S}=v^{|S|}\kappa_S(z),\qquad \kappa_S(z)=\frac{f_S(z)}{\sqrt{a(z)a(z^S)}},\qquad |\kappa_S(z)|\le\min\Bigl(\sqrt{\tfrac{a(z)}{a(z^S)}},\sqrt{\tfrac{a(z^S)}{a(z)}}\Bigr)\le1 .
+\end{equation}
+The absolute values in each row of $A$ add to at most $(1+v)^N\le e^\tau$. So $\|A\|\le e^\tau$, and likewise a symmetric matrix whose $(z,z^S)$ entries are at most $\epsilon v^{|S|}$ in absolute value has norm at most $\epsilon e^\tau$.
+
+\medskip\noindent\emph{Step 1: we may assume that $a$ varies little on the support of $\phi$.} Let $P\ge2$ be an integer. On the axis of $\log_Na$ mark shells of width $1/(4P)$, repeated with period $1/4$. The $P$ possible positions of the shells cover the axis once, so for one of them the part $\phi''$ of $\phi$ on the points $z$ with $\log_Na(z)$ in the shells has $\|\phi''\|^2\le1/P$. Let $\phi'=\phi-\phi''$. Then
+\[
+\langle\phi',A\phi'\rangle=\langle\phi,A\phi\rangle-2\langle\phi,A\phi''\rangle+\langle\phi'',A\phi''\rangle\le3e^\tau P^{-1/2}.
+\]
+Now $\phi'$ is a sum of blocks $\phi_b$, one for each gap between shells. In different blocks the values of $a$ differ by a factor of at least $N^{1/(4P)}$. By \eqref{eq:A} the entries of $A$ between different blocks are at most $v^{|S|}N^{-1/(8P)}$, so all cross terms together are at most $e^\tau N^{-1/(8P)}$. Since $\sum_b\|\phi_b\|^2\ge1-1/P$, some block $\phi_b\ne0$ has
+\[
+\langle\phi_b,A\phi_b\rangle\le d\,\|\phi_b\|^2,\qquad d=\frac{3e^\tau P^{-1/2}+e^\tau N^{-1/(8P)}}{1-1/P}.
+\]
+If $P\to\infty$ slowly enough as $N\to\infty$, then $d\to0$. Within a block $a$ varies by a factor less than $N^{1/4}$. Replace $\phi$ by $\phi_b/\|\phi_b\|$, and multiply $f$ by a constant, which does not change $A$. With $D$ the set of points where the new $\phi$ is not $0$, and again $\psi=\phi/\sqrt a$, we have
+\begin{equation}\label{eq:D}
+\|\phi\|=1,\qquad 1\le a\le N^{1/4}\text{ on }D,\qquad \psi=\phi=0\text{ off }D,\qquad\langle\phi,A\phi\rangle\le d_N\to0 .
+\end{equation}
+In particular $|\psi|\le|\phi|$. Nothing is assumed about $a$ off $D$.
+
+\medskip\noindent\emph{Step 2: walks.} Let $G=\{z:a(z)\le N^{1/2}\}$, which contains $D$. A \emph{walk} of length $k$ is a sequence $z_0,z_1,\dots,z_k$ in which step $j$ flips the sign of one party $i_j$, and $i_1,\dots,i_k$ are distinct. Let $R=\{i_1,\dots,i_k\}$, so $z_k=z_0^R$. Cut the walk at each \emph{inner} point $z_1,\dots,z_{k-1}$ that lies in $G$. If the pieces have lengths $n_1,\dots,n_r$, we say that the walk has the \emph{pattern} $w_{n_1}w_{n_2}\cdots w_{n_r}$. This is a word in letters $w_1,w_2,\dots$; its length is $n_1+\dots+n_r=k$. A walk of length $0$ has the empty word $1$ as its pattern. For a word $\alpha$ of length $k$ let
+\begin{equation}\label{eq:L}
+L_N(\alpha)=v^k\sum f_R(z_0)\,\psi(z_0)\psi(z_k),\qquad L_N^+(\alpha)=v^k\sum|\phi(z_0)\phi(z_k)|,
+\end{equation}
+where both sums run over the walks with pattern $\alpha$ \emph{whose two ends lie in $D$}. Walks with an end outside $D$ would contribute $0$, since $\psi=\phi=0$ there; discarding them matters for the counting in Step~3.
+
+By \eqref{eq:A}, $|L_N(\alpha)|\le L^+_N(\alpha)$. There are at most $N^k$ lists $i_1,\dots,i_k$, and $\sum_z|\phi(z)\phi(z^R)|\le1$. So the sum of $L_N^+(\alpha)$ over all words of length $k$ is at most $v^kN^k=\tau^k$. Each set $R$ with $k$ elements is walked in $k!$ orders, hence
+\begin{equation}\label{eq:expand}
+\langle\phi,A\phi\rangle=\sum_{k\ge0}\frac1{k!}\sum_{\alpha\text{ of length }k}L_N(\alpha).
+\end{equation}
+Pass to a subsequence of the $N$ along which $L_N(\alpha)\to L(\alpha)$ and $L_N^+(\alpha)\to L^+(\alpha)$ for every word. The sum over $k$ in \eqref{eq:expand} is dominated by $\sum\tau^k/k!$, so \eqref{eq:D} gives
+\begin{equation}\label{eq:neg}
+\sum_{k\ge0}\frac{m_k}{k!}\le0,\qquad m_k=\sum_{\alpha\text{ of length }k}L(\alpha),\qquad m_0=1,\quad|m_k|\le\sum_{\alpha\text{ of length }k}L^+(\alpha)\le\tau^k .
+\end{equation}
+
+Extend $L$ linearly to all finite complex combinations $p=\sum c_\alpha\alpha$ of words, which are multiplied by concatenation. Let $*$ reverse words and conjugate coefficients. Reversing a walk and using $f_R(z_0)=f_R(z_k)$ gives $L(\alpha^*)=L(\alpha)$, which is real.
+
+\medskip\noindent\emph{Claim 1: $L(p^*p)\ge0$.} For $z\in G$ let
+\[
+F(z,x)=\sum_\alpha c_\alpha v^{|\alpha|}\sum x_R\,\psi(y_k),
+\]
+where $|\alpha|$ is the length of $\alpha$ and the inner sum runs over the walks $z=y_0,\dots,y_k$ with pattern $\alpha$, with $R$ the set of parties flipped. Since $f\ge0$,
+\[
+0\le\sum_{z\in G}2^{-N}\sum_xf(z,x)|F(z,x)|^2=\sum_{\alpha,\beta}\bar c_\alpha c_\beta\,v^{|\alpha|+|\beta|}\sum_{z\in G}\ \sum_{(R,y),(R',y')}f_{R\triangle R'}(z)\,\psi(y_k)\psi(y'_l),
+\]
+because $x_Rx_{R'}=x_{R\triangle R'}$. The last sum is over pairs of walks from $z$ with patterns $\alpha$ and $\beta$, of lengths $k$ and $l$.
+
+If $R$ and $R'$ are disjoint, then $f_{R\triangle R'}(z)=f_{R\cup R'}(z)=f_{R\cup R'}(y_k)$, since $y_k=z^R$. Going from $y_k$ back to $z$ and on to $y'_l$ is a walk that flips each party in $R\cup R'$ once. As $z\in G$, its pattern is $\alpha^*\beta$. Every walk with pattern $\alpha^*\beta$ and ends in $D$ arises once in this way. (If $\alpha$ or $\beta$ is empty, $z$ is itself an end and lies in $D\subseteq G$.) So these pairs give exactly $L_N(\alpha^*\beta)$, and altogether $L_N(p^*p)$.
+
+If $R$ and $R'$ meet, we use $|f_{R\triangle R'}(z)|\le a(z)\le N^{1/2}$ and $|\psi|\le|\phi|$. For two given lists of parties $\sum_z|\phi(z^R)\phi(z^{R'})|\le1$. At most $kl\,N^{k+l-1}$ pairs of lists have a party in common. So these pairs contribute at most $kl\,\tau^{k+l}N^{-1/2}$ for each $\alpha,\beta$, up to the factor $|c_\alpha c_\beta|$, and this tends to $0$. Let $N\to\infty$ along the subsequence. This proves the claim.
+
+\medskip\noindent\emph{Step 3: first returns.} By Claim~1, $\langle p,q\rangle=L(p^*q)$ is a positive semidefinite inner product. For $m\ge1$ and complex $s$ with $|s|\le1/\tau$ let $W=W_m(s)=\sum_{n\le m}s^nw_n$.
+
+\emph{Claim 2: $\langle Wp,Wp\rangle\le\langle p,p\rangle$.} Let $B=W^*W$ and $b_r=\langle p,B^{2^r}p\rangle$, which is at least $0$ because it is $L(q^*q)$ with $q=Wp$ for $r=0$ and $q=B^{2^{r-1}}p$ for $r\ge1$. The Cauchy--Schwarz inequality gives $b_r\le\langle p,p\rangle^{1/2}b_{r+1}^{1/2}$. Repeating this,
+\[
+\langle Wp,Wp\rangle=b_0\le\langle p,p\rangle^{1-2^{-r}}\,b_r^{\,2^{-r}} .
+\]
+So the claim follows as $r\to\infty$, if there is a constant $C_p>0$ with $|\langle p,B^jp\rangle|\le C_p$ for all $j\geq1$. We show this for $C_p=1+\bigl(\sum_\alpha|c_\alpha|\tau^{|\alpha|}\bigr)^2$.
+
+Expanding $p^*B^jp$, we see that $|\langle p,B^jp\rangle|$ is at most $\sum_{\alpha,\beta}|c_\alpha c_\beta|\,E_{\alpha\beta}$, where
+\[
+E_{\alpha\beta}=\sum_{n_1,\dots,n_{2j}\le m}|s|^{n_1+\dots+n_{2j}}\,L^+(\alpha^*w_{n_1}\cdots w_{n_{2j}}\beta).
+\]
+It is enough to bound this finite sum with $L_N^+$ in place of $L^+$, for every $N$. Since $|s|v\le1/N$, a word of length $K=|\alpha|+|\beta|+n_1+\dots+n_{2j}$ contributes at most
+\[
+\tau^{|\alpha|+|\beta|}\,N^{-K}\sum\tfrac12\bigl(\phi(z_0)^2+\phi(z_K)^2\bigr),
+\]
+summed over the walks with this pattern and both ends in $D$. The first half is $\frac12\tau^{|\alpha|+|\beta|}$ times a probability: choose $z_0$ with probability $\phi(z_0)^2$, and then repeatedly flip the sign of a party chosen uniformly at random from all $N$. The probability is that the first $K$ steps form a walk with the pattern $\alpha^*w_{n_1}\cdots w_{n_{2j}}\beta$ that ends in $D$.
+
+For different $(n_1,\dots,n_{2j})$ these events are mutually exclusive. At time $|\alpha|$ the walk is in $G$: this point is a cut, or it is the start, in $D\subseteq G$, when $\alpha$ is empty. Then $n_1,n_1+n_2,\dots$ are the times, counted from there, of the next visits to $G$. This includes the last of them: if $\beta$ is not empty, it is a cut; if $\beta$ is empty, it is the end of the walk, which lies in $D\subseteq G$ because walks ending outside $D$ have been discarded. So the path determines $(n_1,\dots,n_{2j})$, and the probabilities add to at most $1$. The second half is the same with the walk read from its other end. So the sum is at most $\tau^{|\alpha|+|\beta|}$, for every $N$ and every $j$. This gives $C_p$ and proves Claim~2.
+
+\medskip\noindent\emph{Step 4: conclusion.} Let $\mathcal K$ be the Hilbert space obtained from the inner product of Step~3 by dividing out the null vectors and completing. By Claim~2, left multiplication by $W_m(s)$ is well defined on $\mathcal K$ and has norm at most $1$ for $|s|\le1/\tau$. It is a polynomial in $s$ without constant term. So by the Schwarz lemma, applied to each of its matrix elements, $\|W_m(s)\|\le\tau|s|<1$ for $|s|<1/\tau$. An operator $W$ with $\|W\|<1$ satisfies $\re(1+W)(1-W)^{-1}\ge0$, because $\re\langle(1-W)h,(1+W)h\rangle=\|h\|^2-\|Wh\|^2\ge0$. Take the vector $\Omega$ of the empty word, for which $\langle\Omega,\Omega\rangle=L(1)=1$. Then
+\[
+0\le\re\Bigl\langle\Omega,\Bigl(1+2\sum_{j\ge1}W_m(s)^j\Bigr)\Omega\Bigr\rangle=\re\Bigl(1+2\sum_{k\ge1}m_k^{(m)}s^k\Bigr)\qquad(|s|<1/\tau),
+\]
+where $m_k^{(m)}$ is the sum of $L$ over the words of length $k$ in the letters $w_1,\dots,w_m$. The rearrangement is allowed, since $\sum L^+\le\tau^k$ over the words of length $k$ makes everything converge absolutely. For $k\le m$ we have $m_k^{(m)}=m_k$. Let $m\to\infty$:
+\[
+\re\Bigl(1+2\sum_{k\ge1}m_ks^k\Bigr)\ge0\qquad(|s|<1/\tau).
+\]
+By Herglotz's theorem there is a probability measure $\mu$ on the circle with $m_k=\tau^k\int e^{-\ii k\alpha}\,d\mu(\alpha)$ for all $k\ge0$. The $m_k$ are real, so
+\[
+\sum_{k\ge0}\frac{m_k}{k!}=\int\re\exp(\tau e^{-\ii\alpha})\,d\mu(\alpha)=\int e^{\tau\cos\alpha}\cos(\tau\sin\alpha)\,d\mu(\alpha)\ge e^{-\tau}\cos\tau>0,
+\]
+because $|\tau\sin\alpha|\le\tau<\pi/2$. This contradicts \eqref{eq:neg}.
+\end{proof}
+
+The limits are taken in this order: first $N\to\infty$ with $p$, $j$ and $m$ fixed, then $r\to\infty$, then $m\to\infty$. Because of the passage to a subsequence, the proof gives no explicit $N$.
+
+\section{Pairs on a tree}\label{sec:tree}
+
+Let the parties be the vertices of a tree, and require only the behaviour of each pair joined by an edge.
+
+\begin{proposition}\label{prop:tree}
+If $v\le\sqrt2-1\approx0.4142$, then for every finite tree and every joint state there is one distribution $P(z,x)$ whose marginals reproduce the two-party behaviour of every edge.
+\end{proposition}
+\begin{proof}
+Define $p$ and $m_S$ by \eqref{eq:m} from the state of all $N$ parties. (Applying \eqref{eq:model} to each two-party reduced state separately would not do: the joint distributions of $(z_i,x_i)$ obtained from two edges at $i$ can differ.) For an edge $e=\{i,j\}$ and a vertex $i$ put
+\begin{align*}
+q_e(z_i,z_j,x_i,x_j)&=\tfrac14\sum_{z_k,\,k\ne i,j}p(z)\bigl(1+m_{\{i\}}(z)x_i+m_{\{j\}}(z)x_j+m_{\{i,j\}}(z)x_ix_j\bigr),\\
+q_i(z_i,x_i)&=\tfrac12\sum_{z_k,\,k\ne i}p(z)\bigl(1+m_{\{i\}}(z)x_i\bigr).
+\end{align*}
+As $|m_S|\le v^{|S|}$, the bracket in $q_e$ is at least $1-2v-v^2\ge0$. By Lemma~\ref{lem:sum}, summed over $z_k$ for $k\notin e$, $q_e$ has the marginals \eqref{eq:table} of the reduced state of the pair. Summing $q_e$ over $x_j$ and $z_j$ gives $q_i$, for every edge $e$ containing $i$. Distributions that agree in this way can be joined along a tree, a special case of a theorem of Vorob'ev \cite{Vor}: start with one vertex and its $q_i$, and add the others one at a time, each joined by an edge $e=\{i,j\}$ to a vertex $i$ already present, drawing $(z_j,x_j)$ from the conditional distribution $q_e/q_i$ (arbitrary where $q_i=0$, which has probability $0$). Then every edge has the distribution $q_e$.
+\end{proof}
+
+By Proposition~\ref{prop:two}, applied to one edge, the best constant for trees lies in $\bigl[\sqrt2-1,\sqrt{2\sqrt3-3}\,\bigr]$, approximately $[0.4142,0.6813]$.
+
+\section{Remarks and open questions}\label{sec:open}
+
+\begin{conjecture}\label{conj}
+$v_*(N)=t_N$ for every $N\ge2$.
+\end{conjecture}
+
+This holds for $N=2,3$ and agrees with Theorem~\ref{thm:large} to leading order. For every $N\ge4$ it is open.
+
+Further questions are the following. From which $N$ on is $v=\tau/N$ safe for a given $\tau<\pi/2$? Can the bound of Theorem~\ref{thm:safe} be raised for moderate $N$? What is the best constant for trees, and what happens on graphs with cycles or for more than two measurements per party?
+
+\begin{remark}\label{rem:rob}
+The generalized robustness $r$ of the pair \eqref{eq:effects} is the least number for which there are operators $G_{zx}\ge0$ with sum $(1+r)1$ such that $\sum_xG_{zx}\ge\frac12(1+z\sz)$ and $\sum_zG_{zx}\ge\frac12(1+xv\sx)$. Averaging over conjugation by $\sx$ with $z\to-z$, conjugation by $\sz$ with $x\to-x$, and transposition, we may take $G_{zx}=\frac14\bigl((1+r)1+a\,z\sz+b\,x\sx\bigr)$. The conditions become $|a-1|\le r$, $|b-v|\le r$ and $a^2+b^2\le(1+r)^2$. Since $r=v$ is feasible (take $a=1-v$, $b=0$), we may minimise over $0\le r\le v$. There the best choice is $a=1-r$, $b=v-r$, so $r$ is the smaller root of $r^2-(4+2v)r+v^2=0$, which is $2+v-2\sqrt{1+v}$.
+\end{remark}
+
+\paragraph{Formal verification.} The following has been proved in Lean~4 with Mathlib, with no axioms beyond Lean's standard three; the files are included as ancillary material. States are positive semidefinite complex matrices of trace $1$ indexed by $\{\pm1\}^N$, and a model is a family of nonnegative weights $P(z,x)$ of total $1$ with the marginals \eqref{eq:table} for every $T$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Theorem~\ref{thm:large} (\texttt{tendsto\_mul\_vstar}), and its lower bound in the form: for every $\tau\in(0,\pi/2)$ there is an $N_0$ such that for $N\ge N_0$ every state has a model at $v=\tau/N$ (\texttt{stories\_of\_large}).
+\item Corollaries~\ref{cor:parties} and~\ref{cor:angle} (\texttt{corollary2\_limit}, \texttt{corollary2\_nonlocal}, \texttt{corollary3}), and Lemma~\ref{lem:mono} (\texttt{hasStory\_mono}, \texttt{vstar\_isGreatest}, \texttt{vstar\_succ\_le}).
+\item The explicit model of Theorem~\ref{thm:safe} and the existence of a model when $(1+v)^N\le2$ (\texttt{story\_isStory}, \texttt{one\_story\_exists}), the sufficient condition $1-\sqrt{1-v^2}\le(\ln2)^2/(2N^2)$ (\texttt{one\_story\_of\_sharpness}), and the equality of the behaviours under local dephasing (\texttt{table\_noted}).
+\item From Theorem~\ref{thm:fail}: for $N\ge2$ the angle $\theta_N$ exists and is unique, and for every $v>\tan\theta_N$ some state has no model (\texttt{angle\_existsUnique}, \texttt{fail\_above}).
+\item Proposition~\ref{prop:tree}, also for forests (\texttt{tree\_story}, \texttt{forest\_story}).
+\end{itemize}
+The formal proof of Theorem~\ref{thm:large} is not a transcription of the printed one. It shares the localisation idea of Step~1, the walks of Step~2 and the contraction of Step~3, but it replaces the shells by overlapping Lipschitz cosine cutoffs whose squares sum to one, the subsequence by an ultrafilter limit, and the Hilbert space and Herglotz representation of Step~4 by a finite sum integrated against the positive kernel $\operatorname{Re}\exp(Re^{\ii x})$ with $\tau<R<\pi/2$. So the theorem is formally verified, and the printed Steps~1 and~4 as written are not. Also not formalised are Theorem~\ref{thm:three} and its enumeration, Proposition~\ref{prop:two}, the part of Lemma~\ref{lem:dual} that the proof of Theorem~\ref{thm:large} does not use, the predictability limit and finite bounds, the operator-norm and optimality claims after Theorem~\ref{thm:fail}, the extension to unequal visibilities after Theorem~\ref{thm:safe}, and the remarks.
+
+\paragraph{Sources.} We could not consult the originals of \cite{Fine}, \cite{Vor} and \cite{Sun}; \cite{Fine} and \cite{Vor} are cited for standard facts.
+
+\paragraph{Use of AI.} The statements, proofs, programs, formal proofs and text were produced with AI systems (Claude, Anthropic; Codex, OpenAI) working under the author's direction, and no human expert has yet checked them.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{BC} P. J. Brown and R. Colbeck, Arbitrarily many independent observers can share the nonlocality of a single maximally entangled qubit pair, Phys. Rev. Lett. \textbf{125}, 090401 (2020), arXiv:2003.12105.
+\bibitem{CCAA} R. Chaves, D. Cavalcanti, L. Aolita and A. Ac\'in, Multipartite quantum nonlocality under local decoherence, Phys. Rev. A \textbf{86}, 012108 (2012), arXiv:1204.2562.
+\bibitem{Deph} R. Chaves, A. Ac\'in, L. Aolita and D. Cavalcanti, Detecting nonlocality of noisy multipartite states with the Clauser-Horne-Shimony-Holt inequality, Phys. Rev. A \textbf{89}, 042106 (2014), arXiv:1311.4678.
+\bibitem{Fine} A. Fine, Hidden variables, joint probability, and the Bell inequalities, Phys. Rev. Lett. \textbf{48}, 291--295 (1982).
+\bibitem{HC} M. J. W. Hall and S. Cheng, Generalising the Horodecki criterion to nonprojective qubit observables, J. Phys. A: Math. Theor. \textbf{55}, 045301 (2022), arXiv:2109.09890.
+\bibitem{PP} P. Patra and A. K. Pan, Margenau-Hill distribution as a necessary and sufficient signature of measurement incompatibility, Phys. Rev. A \textbf{114}, L040202 (2026), arXiv:2609.37144.
+\bibitem{PS} I. Pitowsky and K. Svozil, Optimal tests of quantum nonlocality, Phys. Rev. A \textbf{64}, 014102 (2001), arXiv:quant-ph/0011060.
+\bibitem{PGQ} M. Pl\'avala, O. G\"uhne and M. T. Quintino, All incompatible measurements on qubits lead to multiparticle Bell nonlocality, Phys. Rev. Lett. \textbf{134}, 200201 (2025), arXiv:2403.10564.
+\bibitem{SL} B.-Z. Shen and M.-S. Li, Unbounded sequential multipartite nonlocality via violation of Mermin inequality, arXiv:2406.11466 (2024).
+\bibitem{Sliwa} C. \'Sliwa, Symmetries of the Bell correlation inequalities, Phys. Lett. A \textbf{317}, 165--168 (2003), arXiv:quant-ph/0305190.
+\bibitem{Sun} H. Sun, F. Guo, H. Dong and F. Gao, Multipartite standard nonlocality sharing by $m$-sided independent sequential observers, Quantum Inf. Process. \textbf{23}, 248 (2024).
+\bibitem{Vor} N. N. Vorob'ev, Consistent families of measures and their extensions, Theory Probab. Appl. \textbf{7}, 147--163 (1962).
+\bibitem{Wang} X. Wang, Robustness bounds the parties needed to reveal qubit incompatibility, preprint (2026), \href{https://doi.org/10.5281/zenodo.23851542}{doi:10.5281/zenodo.23851542}.
+\bibitem{WW} R. F. Werner and M. M. Wolf, All-multipartite Bell-correlation inequalities for two dichotomic observables per site, Phys. Rev. A \textbf{64}, 032112 (2001), arXiv:quant-ph/0102024.
+\bibitem{WPF} M. M. Wolf, D. Perez-Garcia and C. Fernandez, Measurements incompatible in quantum theory cannot be measured jointly in any other no-signaling theory, Phys. Rev. Lett. \textbf{103}, 230402 (2009), arXiv:0905.2998.
+\end{thebibliography}
+
+\end{document}
