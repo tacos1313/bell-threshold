@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Critical visibility for multipartite Bell nonlocality with one sharp and one noisy Pauli measurement"
 type: software
-version: "1.0"
+version: "2.0"
 license: Apache-2.0
-doi: 10.5281/zenodo.25759108
+doi: 10.5281/zenodo.25759107
 repository-code: "https://github.com/tacos1313/bell-threshold"
 authors:
   - given-names: Scott
