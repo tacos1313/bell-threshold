@@ -2,7 +2,7 @@
 
 Paper, programs and Lean proofs for **"Critical visibility for multipartite Bell nonlocality with one sharp and one noisy Pauli measurement"** by Scott Kesselman.
 
-**The claim.** Each of N parties measures either a sharp σz or a noisy σx with visibility v. Let v\*(N) be the largest v at which every N-qubit state still has a local hidden variable model. Then N·v\*(N) → π/2. So for small v, about π/(2v) parties are needed, and enough, for this pair of measurements to violate some Bell inequality.
+**The claim.** N parties share a state of N qubits. In each run every party chooses one of two measurements: a sharp σz or a noisy σx. The visibility v says how reliable the noisy one is: where a perfect σx measurement would always give +, it gives + with probability (1+v)/2. All parties have the same v. Let v\*(N) be the largest v at which every N-qubit state still has a local hidden variable model. Then N·v\*(N) → π/2. So for small v, about π/(2v) parties are needed, and enough, for this pair of measurements to violate some Bell inequality.
 
 The paper is [`paper/bell-threshold.pdf`](paper/bell-threshold.pdf).
 
