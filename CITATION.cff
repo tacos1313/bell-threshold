@@ -4,6 +4,8 @@ title: "Critical visibility for multipartite Bell nonlocality with one sharp and
 type: software
 version: "1.0"
 license: Apache-2.0
+doi: 10.5281/zenodo.25759108
+repository-code: "https://github.com/tacos1313/bell-threshold"
 authors:
   - given-names: Scott
     family-names: Kesselman

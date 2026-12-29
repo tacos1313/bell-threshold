@@ -4,7 +4,7 @@ Paper, programs and Lean proofs for **"Critical visibility for multipartite Bell
 
 **The claim.** N parties share a state of N qubits. In each run every party chooses one of two measurements: a sharp σz or a noisy σx. The visibility v says how reliable the noisy one is: where a perfect σx measurement would always give +, it gives + with probability (1+v)/2. All parties have the same v. Let v\*(N) be the largest v at which every N-qubit state still has a local hidden variable model. Then N·v\*(N) → π/2. So for small v, about π/(2v) parties are needed, and enough, for this pair of measurements to violate some Bell inequality.
 
-The paper is [`paper/bell-threshold.pdf`](paper/bell-threshold.pdf).
+The paper is [`paper/bell-threshold.pdf`](paper/bell-threshold.pdf). Archived version: [doi:10.5281/zenodo.25759108](https://doi.org/10.5281/zenodo.25759108).
 
 ## What has been checked, and what hasn't
 
